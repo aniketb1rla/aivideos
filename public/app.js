@@ -42,8 +42,6 @@ const bgMat = new THREE.ShaderMaterial({
       vec2 p=vUv-.5; p.x*=uRes.x/uRes.y;
       float r=length(p);
       vec3 c=uBase*(1.+.25*(1.-clamp(r,0.,1.)));
-      vec2 g=vUv-vec2(.94,.95); g.x*=uRes.x/uRes.y;
-      c+=vec3(.004,.05,.16)*.55*exp(-dot(g,g)*3.2);
       c+=(h(vUv*uRes+fract(uTime))-.5)*.012;
       gl_FragColor=vec4(c,1.);
     }`,
@@ -118,21 +116,6 @@ const postMat = new THREE.ShaderMaterial({
         col.b+=samp(px-off*.94+o).b;
       }
       col/=5.;
-      float ang=atan((px.y-uRes.y*.5)/uRes.y,(px.x-uRes.x*.5)/uRes.x);
-      float T=uT;
-      float lr=.5+.5*(.62*sin(2.*ang+.55*T)+.38*sin(3.*ang-.41*T+1.7));
-      float lg=.5+.5*(.62*sin(2.*ang-.47*T+2.3)+.38*sin(ang-.33*T+4.1));
-      float lb=.5+.5*(.62*sin(ang+.38*T+4.6)+.38*sin(3.*ang+.52*T+.9));
-      float sr=smoothstep(.32,.9,lr), sg=smoothstep(.32,.9,lg), sb=smoothstep(.32,.9,lb);
-      sg*=1.-.65*sr;
-      vec3 coral=vec3(1.,.353,.408), magenta=vec3(.85,.04,1.), blue=vec3(.004,.373,.973), cyan=vec3(.016,.933,.945);
-      vec3 L=sr*coral*.85 + sg*magenta*.8 + sb*mix(blue,cyan,.5+.5*sin(.21*T+ang));
-      vec3 light=L+vec3(.04,.12,.38);
-      light=mix(light,vec3(dot(light,vec3(.3333))),.12);
-      float xe=min(px.x,uRes.x-px.x), bo=px.y, to=uRes.y-px.y;
-      float k=clamp(min(min(xe/(.12*uRes.x), bo/(.19*uRes.y)), to/(.09*uRes.y)),0.,1.);
-      float mask=pow(1.-k,1.7);
-      col+=light*mask*.34;
       gl_FragColor=vec4(col,1.);
     }`,
   depthTest: false, depthWrite: false,
@@ -177,6 +160,8 @@ function pick(mx, my) {
 function goTo(i) { target += wrap(i * P - target); }
 const fmtDur = s => { s = Math.round(s); return s < 60 ? s + 's' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const pad = n => String(n).padStart(2, '0');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} ${MON[m - 1]} ${y}`; };
 const aspectLabel = f => f.h > f.w ? '9:16 vertical' : (f.w > f.h ? '16:9 wide' : '1:1 square');
 
 /* ---------- sound ---------- */
@@ -202,8 +187,8 @@ function toast(msg) {
   toastEl.textContent = msg;
   gsap.killTweensOf(toastEl);
   gsap.timeline()
-    .fromTo(toastEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45, ease: 'expo.out' })
-    .to(toastEl, { opacity: 0, y: -8, duration: .4, ease: 'power2.in' }, '+=1.8');
+    .fromTo(toastEl, { opacity: 0, y: 8, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .25, ease: 'expo.out' })
+    .to(toastEl, { opacity: 0, duration: .2, ease: 'power1.out' }, '+=1.8');
 }
 
 /* ---------- title scramble ---------- */
@@ -217,6 +202,7 @@ async function init() {
   films = await (await fetch('videos.json')).json();
   N = films.length;
   $('#cTot').textContent = pad(N);
+  $('#filmCount').textContent = N;
 
   const labels = $('#labels');
   const perBrand = {};
@@ -275,6 +261,7 @@ async function init() {
 /* ---------- intro ---------- */
 function intro() {
   shown100();
+  document.body.classList.add('intro');
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.to('#loader .ld-num, #loader .ld-txt', { opacity: 0, y: -20, duration: .5, ease: 'power2.in', delay: .25 })
     .to('#loader .ld-glyph', { scale: .4, opacity: 0, duration: .5, ease: 'power2.in' }, '<')
@@ -290,21 +277,22 @@ function intro() {
       const i = films.findIndex(f => f.id === h);
       if (i >= 0) { goTo(i); pos = target; setTimeout(() => openFilm(i), 600); }
     }, '-=.35')
-    .from('.nav, .logo', { y: -24, opacity: 0, stagger: .06, duration: 1 }, '<')
+    .from('.topbar .nav, .topbar .logo', { y: -12, opacity: 0, stagger: .05, duration: .7, clearProps: 'opacity,transform,translate,rotate,scale', onComplete: () => document.body.classList.remove('intro') }, '<')
     .from('.foot, #brands li', { y: 18, opacity: 0, stagger: .03, duration: 1 }, '<.1')
     .from('#titleWrap > *', { yPercent: 60, opacity: 0, stagger: .08, duration: 1.1 }, '<.1')
     .from('#meta', { opacity: 0, x: 20, duration: 1 }, '<.1')
-    .from('#play', { scale: 0, rotation: -120, duration: 1.4, ease: 'elastic.out(1,.6)' }, '<.1');
+    .from('#play', { scale: .6, opacity: 0, rotation: -60, duration: .9, ease: 'back.out(1.4)' }, '<.1');
 }
 function shown100() { gsap.to('#ldNum', { textContent: 100, duration: .3, snap: { textContent: 1 } }); }
 
 /* ---------- centre change ---------- */
-const tickEl = $('#tick'), filmName = $('#filmName'), cIdx = $('#cIdx'), cDur = $('#cDur');
+const tickEl = $('#tick'), filmName = $('#filmName'), cIdx = $('#cIdx'), cDur = $('#cDur'), cMade = $('#cMade');
 function onCentre() {
   const f = films[centre];
   tickEl.style.left = (centre / Math.max(N - 1, 1) * 100) + '%';
   cIdx.textContent = pad(centre + 1);
   cDur.textContent = fmtDur(f.dur);
+  cMade.textContent = f.made ? 'Made ' + fmtDate(f.made) : '';
   gsap.fromTo(filmName, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: 'expo.out', overwrite: true });
   filmName.textContent = f.title;
   document.querySelectorAll('#brands button').forEach(b => b.classList.toggle('on', b.dataset.brand === f.brandId));
@@ -453,7 +441,7 @@ addEventListener('keydown', e => {
 });
 
 $('#play').addEventListener('click', () => { blip(220); openFilm(centre); });
-$('#navFilms').addEventListener('click', () => toast(`${N} AI films · ${nBrands} brands`));
+$('#navFilms').addEventListener('click', () => toast(`${N} AI films · ${nBrands} brands · 2026`));
 $('#navAbout').addEventListener('click', () => toast('AI films crafted by growthZ.ai'));
 $('#navIndex').addEventListener('click', openIndex);
 $('#logo').addEventListener('click', e => { e.preventDefault(); if (mode === 'viewer') closeFilm(); if (mode === 'index') closeIndex(); goTo(0); });
@@ -476,7 +464,11 @@ function fillFilm(i) {
   $('#vNum').textContent = `Film ${pad(i + 1)} / ${pad(N)}`;
   $('#vBrand').textContent = f.brand;
   $('#vTitle').textContent = f.title;
-  $('#vMeta').textContent = `${fmtDur(f.dur)} · ${aspectLabel(f)} · Made with AI by growthZ.ai`;
+  $('#vMeta').innerHTML = '';
+  [['Made', fmtDate(f.made)], ['Length', fmtDur(f.dur)], ['Format', aspectLabel(f)]].forEach(([k, v]) => {
+    if (!v) return; const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; $('#vMeta').append(dt, dd);
+  });
   const more = $('#vMore'); more.innerHTML = '';
   const same = films.map((g, j) => [g, j]).filter(([g]) => g.brandId === f.brandId);
   $('#vMoreH').style.display = same.length > 1 ? '' : 'none';
@@ -500,9 +492,9 @@ function openFilm(i) {
   viewer.hidden = false;
   fillFilm(i);
   blip(440);
-  gsap.fromTo(viewer, { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: reduce ? .01 : .7, ease: 'power4.inOut' });
-  gsap.fromTo('.v-l', { y: 34, opacity: 0 }, { y: 0, opacity: 1, stagger: .06, duration: .9, ease: 'expo.out', delay: reduce ? 0 : .35 });
-  gsap.fromTo(vFrame, { scale: .94 }, { scale: 1, duration: 1.1, ease: 'expo.out', delay: .2 });
+  gsap.fromTo(viewer, { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: reduce ? .01 : .5, ease: 'expo.out' });
+  gsap.fromTo('.v-l', { y: reduce ? 0 : 16, opacity: 0 }, { y: 0, opacity: 1, stagger: .045, duration: .5, ease: 'expo.out', delay: reduce ? 0 : .15 });
+  gsap.fromTo(vFrame, { scale: reduce ? 1 : .97, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'expo.out', delay: .1 });
   revealBlocks();
   $('#vClose').focus({ preventScroll: true });
 }
@@ -510,14 +502,14 @@ function swapFilm(j) {
   j = (j + N) % N;
   blip(1400);
   gsap.timeline()
-    .to(['#vFrame', '.v-info'], { opacity: 0, y: 10, duration: .22, ease: 'power2.in' })
+    .to(['#vFrame', '.v-info'], { opacity: 0, filter: 'blur(4px)', duration: .14, ease: 'power1.out' })
     .add(() => { fillFilm(j); revealBlocks(); })
-    .to(['#vFrame', '.v-info'], { opacity: 1, y: 0, duration: .6, ease: 'expo.out' });
+    .to(['#vFrame', '.v-info'], { opacity: 1, filter: 'blur(0px)', duration: .28, ease: 'expo.out', clearProps: 'filter' });
 }
 function closeFilm() {
   vVideo.pause();
   gsap.to(viewer, {
-    clipPath: 'inset(50% 0% 50% 0%)', duration: reduce ? .01 : .55, ease: 'power4.inOut', onComplete: () => {
+    clipPath: 'inset(50% 0% 50% 0%)', duration: reduce ? .01 : .3, ease: 'power3.out', onComplete: () => {
       viewer.hidden = true;
       vVideo.removeAttribute('src'); vVideo.load();
       history.replaceState(null, '', location.pathname);
@@ -543,7 +535,8 @@ function buildIndex(brands) {
       if (f.brandId !== b.id) return;
       const card = document.createElement('button');
       card.className = 'ix-card' + (f.w > f.h ? ' wide' : '');
-      card.innerHTML = `<div class="th"><img alt="" loading="lazy"><span class="dur"></span></div><p></p>`;
+      card.innerHTML = `<div class="th"><img alt="" loading="lazy"><span class="dur"></span></div><p></p><p class="made"></p>`;
+      card.querySelector('.made').textContent = f.made ? 'Made ' + fmtDate(f.made) : '';
       card.querySelector('img').src = f.poster;
       card.querySelector('.dur').textContent = fmtDur(f.dur);
       card.querySelector('p').textContent = f.title;
@@ -557,12 +550,12 @@ function buildIndex(brands) {
 function openIndex() {
   if (mode !== 'reel') return;
   mode = 'index'; stopLive(); ix.hidden = false; ix.scrollTop = 0;
-  gsap.fromTo(ix, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: reduce ? .01 : .8, ease: 'power4.inOut' });
-  gsap.fromTo('.ix-head > *, .ix-brand h3, .ix-card', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: { each: .025, from: 'start' }, delay: reduce ? 0 : .3 });
+  gsap.fromTo(ix, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: reduce ? .01 : .5, ease: 'expo.out' });
+  gsap.fromTo('.ix-head > *, .ix-brand h3, .ix-card', { y: reduce ? 0 : 14, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'expo.out', stagger: { each: .02, from: 'start' }, delay: reduce ? 0 : .12 });
   $('#ixClose').focus({ preventScroll: true });
 }
 function closeIndex() {
-  gsap.to(ix, { clipPath: 'inset(100% 0% 0% 0%)', duration: reduce ? .01 : .7, ease: 'power4.inOut', onComplete: () => { ix.hidden = true; mode = 'reel'; } });
+  gsap.to(ix, { clipPath: 'inset(100% 0% 0% 0%)', duration: reduce ? .01 : .3, ease: 'power3.out', onComplete: () => { ix.hidden = true; mode = 'reel'; } });
 }
 $('#ixClose').addEventListener('click', closeIndex);
 

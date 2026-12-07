@@ -25,15 +25,19 @@
   <p class="ld-txt">Loading the reel</p>
 </div>
 
-<header class="ui">
-  <button class="nav lnk" id="navFilms" style="left:31.1%;top:1.7%">AI Films</button>
-  <button class="nav lnk" id="navIndex" style="left:37.5%;top:4.5%" aria-haspopup="dialog">Index / Reel</button>
-  <a class="logo" href="#" id="logo" aria-label="growthZ.ai, back to the reel">
+<header class="ui topbar">
+  <nav class="tb-side tb-left" aria-label="Primary">
+    <button class="nav lnk" id="navFilms"><span>AI Films</span><span class="count" id="filmCount">42</span></button>
+    <button class="nav lnk" id="navIndex" aria-haspopup="dialog">Index</button>
+  </nav>
+  <a class="logo" href="#" id="logo" aria-label="growthZ.ai, back to the start of the reel">
     <svg viewBox="0 0 183 241" aria-hidden="true"><use href="#zglyph"/></svg>
-    <span>growthZ.ai</span>
+    <span>growthZ<b>.ai</b></span>
   </a>
-  <button class="nav lnk" id="navAbout" style="left:61.6%;top:4.5%">About</button>
-  <a class="nav lnk" id="navTalk" style="left:66.4%;top:1.7%" href="https://growthz.ai" target="_blank" rel="noopener">Let’s talk</a>
+  <nav class="tb-side tb-right" aria-label="Secondary">
+    <button class="nav lnk" id="navAbout">About</button>
+    <a class="nav talk" id="navTalk" href="https://growthz.ai" target="_blank" rel="noopener">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 
 <div class="ui" id="titleWrap">
@@ -45,6 +49,7 @@
   <p id="filmName">&nbsp;</p>
   <div id="rule"><i id="tick"></i></div>
   <p id="counter"><span id="cIdx">01</span> / <span id="cTot">42</span><span id="cDur"></span></p>
+  <p id="cMade"></p>
 </div>
 
 <button class="ui" id="play" aria-label="Play the film in the centre">
@@ -88,7 +93,7 @@
     <p class="eyebrow v-l" id="vNum">Film 01 / 42</p>
     <p class="v-brand v-l" id="vBrand">Brand</p>
     <h2 id="vTitle" class="v-l">Title</h2>
-    <p class="v-meta v-l" id="vMeta"></p>
+    <dl class="v-meta v-l" id="vMeta"></dl>
     <div class="v-nav v-l">
       <button class="pill" id="vPrev" aria-label="Previous film">← Prev</button>
       <button class="pill grad" id="vNext" aria-label="Next film">Next →</button>

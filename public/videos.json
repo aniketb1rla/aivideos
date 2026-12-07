@@ -8,7 +8,8 @@
   "w": 1280,
   "h": 720,
   "src": "media/clever-cards-01.mp4",
-  "poster": "media/clever-cards-01.webp"
+  "poster": "media/clever-cards-01.webp",
+  "made": "2026-11-24"
  },
  {
   "id": "clever-cards-02",
@@ -19,7 +20,8 @@
   "w": 1280,
   "h": 720,
   "src": "media/clever-cards-02.mp4",
-  "poster": "media/clever-cards-02.webp"
+  "poster": "media/clever-cards-02.webp",
+  "made": "2026-10-19"
  },
  {
   "id": "clever-cards-03",
@@ -30,7 +32,8 @@
   "w": 1292,
   "h": 720,
   "src": "media/clever-cards-03.mp4",
-  "poster": "media/clever-cards-03.webp"
+  "poster": "media/clever-cards-03.webp",
+  "made": "2026-10-22"
  },
  {
   "id": "clever-cards-04",
@@ -41,7 +44,8 @@
   "w": 1280,
   "h": 720,
   "src": "media/clever-cards-04.mp4",
-  "poster": "media/clever-cards-04.webp"
+  "poster": "media/clever-cards-04.webp",
+  "made": "2026-11-23"
  },
  {
   "id": "clever-cards-05",
@@ -52,7 +56,8 @@
   "w": 1280,
   "h": 720,
   "src": "media/clever-cards-05.mp4",
-  "poster": "media/clever-cards-05.webp"
+  "poster": "media/clever-cards-05.webp",
+  "made": "2026-10-22"
  },
  {
   "id": "supermoney-01",
@@ -63,7 +68,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/supermoney-01.mp4",
-  "poster": "media/supermoney-01.webp"
+  "poster": "media/supermoney-01.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "ai-influencer-01",
@@ -74,7 +80,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-01.mp4",
-  "poster": "media/ai-influencer-01.webp"
+  "poster": "media/ai-influencer-01.webp",
+  "made": "2026-12-01"
  },
  {
   "id": "ai-influencer-02",
@@ -85,7 +92,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-02.mp4",
-  "poster": "media/ai-influencer-02.webp"
+  "poster": "media/ai-influencer-02.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-03",
@@ -96,7 +104,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-03.mp4",
-  "poster": "media/ai-influencer-03.webp"
+  "poster": "media/ai-influencer-03.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-04",
@@ -107,7 +116,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-04.mp4",
-  "poster": "media/ai-influencer-04.webp"
+  "poster": "media/ai-influencer-04.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-05",
@@ -118,7 +128,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-05.mp4",
-  "poster": "media/ai-influencer-05.webp"
+  "poster": "media/ai-influencer-05.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-06",
@@ -129,7 +140,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-06.mp4",
-  "poster": "media/ai-influencer-06.webp"
+  "poster": "media/ai-influencer-06.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-07",
@@ -140,7 +152,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-07.mp4",
-  "poster": "media/ai-influencer-07.webp"
+  "poster": "media/ai-influencer-07.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-08",
@@ -151,7 +164,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-08.mp4",
-  "poster": "media/ai-influencer-08.webp"
+  "poster": "media/ai-influencer-08.webp",
+  "made": "2026-12-03"
  },
  {
   "id": "ai-influencer-09",
@@ -162,7 +176,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-09.mp4",
-  "poster": "media/ai-influencer-09.webp"
+  "poster": "media/ai-influencer-09.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-10",
@@ -173,7 +188,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-10.mp4",
-  "poster": "media/ai-influencer-10.webp"
+  "poster": "media/ai-influencer-10.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-11",
@@ -184,7 +200,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-11.mp4",
-  "poster": "media/ai-influencer-11.webp"
+  "poster": "media/ai-influencer-11.webp",
+  "made": "2026-12-03"
  },
  {
   "id": "ai-influencer-12",
@@ -195,7 +212,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-12.mp4",
-  "poster": "media/ai-influencer-12.webp"
+  "poster": "media/ai-influencer-12.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-13",
@@ -206,7 +224,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-13.mp4",
-  "poster": "media/ai-influencer-13.webp"
+  "poster": "media/ai-influencer-13.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-14",
@@ -217,7 +236,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-14.mp4",
-  "poster": "media/ai-influencer-14.webp"
+  "poster": "media/ai-influencer-14.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "ai-influencer-15",
@@ -228,7 +248,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-15.mp4",
-  "poster": "media/ai-influencer-15.webp"
+  "poster": "media/ai-influencer-15.webp",
+  "made": "2026-12-03"
  },
  {
   "id": "ai-influencer-16",
@@ -239,7 +260,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/ai-influencer-16.mp4",
-  "poster": "media/ai-influencer-16.webp"
+  "poster": "media/ai-influencer-16.webp",
+  "made": "2026-12-02"
  },
  {
   "id": "tanishq-01",
@@ -250,7 +272,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-01.mp4",
-  "poster": "media/tanishq-01.webp"
+  "poster": "media/tanishq-01.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "tanishq-02",
@@ -261,7 +284,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-02.mp4",
-  "poster": "media/tanishq-02.webp"
+  "poster": "media/tanishq-02.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "tanishq-03",
@@ -272,7 +296,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-03.mp4",
-  "poster": "media/tanishq-03.webp"
+  "poster": "media/tanishq-03.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "tanishq-04",
@@ -283,7 +308,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-04.mp4",
-  "poster": "media/tanishq-04.webp"
+  "poster": "media/tanishq-04.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "tanishq-05",
@@ -294,7 +320,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-05.mp4",
-  "poster": "media/tanishq-05.webp"
+  "poster": "media/tanishq-05.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "tanishq-06",
@@ -305,7 +332,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-06.mp4",
-  "poster": "media/tanishq-06.webp"
+  "poster": "media/tanishq-06.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "icici-01",
@@ -316,7 +344,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/icici-01.mp4",
-  "poster": "media/icici-01.webp"
+  "poster": "media/icici-01.webp",
+  "made": "2026-04-17"
  },
  {
   "id": "choice-01",
@@ -327,7 +356,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/choice-01.mp4",
-  "poster": "media/choice-01.webp"
+  "poster": "media/choice-01.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "choice-02",
@@ -338,7 +368,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/choice-02.mp4",
-  "poster": "media/choice-02.webp"
+  "poster": "media/choice-02.webp",
+  "made": "2026-05-13"
  },
  {
   "id": "choice-03",
@@ -349,7 +380,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/choice-03.mp4",
-  "poster": "media/choice-03.webp"
+  "poster": "media/choice-03.webp",
+  "made": "2026-05-13"
  },
  {
   "id": "pulse-01",
@@ -360,7 +392,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/pulse-01.mp4",
-  "poster": "media/pulse-01.webp"
+  "poster": "media/pulse-01.webp",
+  "made": "2026-03-16"
  },
  {
   "id": "pronto-01",
@@ -371,7 +404,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/pronto-01.mp4",
-  "poster": "media/pronto-01.webp"
+  "poster": "media/pronto-01.webp",
+  "made": "2026-02-16"
  },
  {
   "id": "dieture-01",
@@ -382,7 +416,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-01.mp4",
-  "poster": "media/dieture-01.webp"
+  "poster": "media/dieture-01.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "dieture-02",
@@ -393,7 +428,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-02.mp4",
-  "poster": "media/dieture-02.webp"
+  "poster": "media/dieture-02.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "dieture-03",
@@ -404,7 +440,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-03.mp4",
-  "poster": "media/dieture-03.webp"
+  "poster": "media/dieture-03.webp",
+  "made": "2026-05-12"
  },
  {
   "id": "dieture-11",
@@ -415,7 +452,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-11.mp4",
-  "poster": "media/dieture-11.webp"
+  "poster": "media/dieture-11.webp",
+  "made": "2026-01-19"
  },
  {
   "id": "dieture-12",
@@ -426,7 +464,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-12.mp4",
-  "poster": "media/dieture-12.webp"
+  "poster": "media/dieture-12.webp",
+  "made": "2026-01-20"
  },
  {
   "id": "dieture-13",
@@ -437,7 +476,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-13.mp4",
-  "poster": "media/dieture-13.webp"
+  "poster": "media/dieture-13.webp",
+  "made": "2026-02-11"
  },
  {
   "id": "dieture-14",
@@ -448,7 +488,8 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-14.mp4",
-  "poster": "media/dieture-14.webp"
+  "poster": "media/dieture-14.webp",
+  "made": "2026-01-29"
  },
  {
   "id": "dieture-15",
@@ -459,6 +500,7 @@
   "w": 720,
   "h": 1280,
   "src": "media/dieture-15.mp4",
-  "poster": "media/dieture-15.webp"
+  "poster": "media/dieture-15.webp",
+  "made": "2026-02-04"
  }
 ]
