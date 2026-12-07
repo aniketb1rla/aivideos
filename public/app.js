@@ -79,11 +79,14 @@ const cardFS = `
     vec3 img=texture2D(uTex,cover(vUv,uImgA)).rgb;
     if(uLive>.001){ vec3 v=texture2D(uVid,cover(vUv,uVidA)).rgb; img=mix(img,v,uLive); }
     img=mix(vec3(.05,.07,.11),img,uHas);
-    vec2 g=vec2(5.,7.); vec2 cell=floor(vUv*g);
-    float th=hash(cell+uSeed)*.92+.04;
     vec3 col=img;
-    if(th>uRev){ col=vec3(.075,.11,.18); }
-    else if(th>uRev-.12){ vec3 px=texture2D(uTex,cover((cell+.5)/g,uImgA)).rgb*.8; col=mix(img,mix(vec3(.05,.07,.11),px,uHas),.85); }
+    if(uRev<.999){
+      vec2 g=vec2(5.,7.); vec2 cell=floor(vUv*g);
+      float th=hash(cell+uSeed)*.92+.04;
+      float r=uRev*1.12;            /* overshoot so the last cells finish their pixel stage */
+      if(th>r){ col=vec3(.075,.11,.18); }
+      else if(th>r-.12){ vec3 px=texture2D(uTex,cover((cell+.5)/g,uImgA)).rgb*.8; col=mix(img,mix(vec3(.05,.07,.11),px,uHas),.85); }
+    }
     col*=1.+uHover*.08;
     gl_FragColor=vec4(col,al);
   }`;
