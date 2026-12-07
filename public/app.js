@@ -447,7 +447,6 @@ addEventListener('keydown', e => {
 
 $('#play').addEventListener('click', () => { blip(220); openFilm(centre); });
 $('#navFilms').addEventListener('click', () => toast(`${N} AI films · ${nBrands} brands · 2026`));
-$('#navAbout').addEventListener('click', () => toast('AI films crafted by growthZ.ai'));
 $('#navIndex').addEventListener('click', openIndex);
 $('#logo').addEventListener('click', e => { e.preventDefault(); if (mode === 'viewer') closeFilm(); if (mode === 'index') closeIndex(); goTo(0); });
 

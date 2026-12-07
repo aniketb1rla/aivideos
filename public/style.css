@@ -53,8 +53,8 @@ body.dragging #gl{cursor:grabbing}
 .nav{color:rgba(245,245,247,.8);transition:color .2s ease}
 .nav .count{display:inline-block;margin-left:.6em;padding:.2em .6em;border-radius:999px;background:rgba(245,245,247,.1);
   font-size:.86em;letter-spacing:.04em;line-height:1.2;color:var(--txt)}
-.nav.talk{color:var(--txt);display:inline-flex;align-items:center;gap:.5em;padding:.75em 1.25em;border-radius:999px;border:1px solid transparent;
-  background:linear-gradient(#111a2b,#111a2b) padding-box,var(--grad-line) border-box;transition:transform 160ms var(--ease-out)}
+.nav.talk{color:var(--txt);display:inline-flex;align-items:center;gap:.5em;padding:.75em 1.25em;border-radius:999px;border:0;
+  background:#1A5FD1;transition:transform 160ms var(--ease-out)}
 .nav.talk:active{transform:scale(.97)}
 .logo{display:flex;align-items:center;gap:.55em;color:var(--txt);transition:transform 160ms var(--ease-out)}
 .logo:active{transform:scale(.97)}
@@ -100,8 +100,8 @@ body.intro .topbar,body.intro .topbar *{transition:none!important}
 #brands{display:flex;gap:.4vw;justify-content:center}
 #brands button{position:relative;padding:.55em .9em;border-radius:999px;color:var(--mute);letter-spacing:.12em;white-space:nowrap;
   transition:color .2s ease,background-color .2s ease}
-#brands button.on{color:var(--txt);background:rgba(245,245,247,.09)}
-@media (hover:hover) and (pointer:fine){#brands button:hover{color:var(--txt)}}
+#brands button.on{color:var(--base);background:#fff}
+@media (hover:hover) and (pointer:fine){#brands button:not(.on):hover{color:var(--txt)}}
 
 /* card labels */
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
@@ -195,7 +195,7 @@ body.intro .topbar,body.intro .topbar *{transition:none!important}
 /* ---------- mobile ---------- */
 @media (max-width:760px){
   :root{--gut:20px}
-  #navFilms,#navAbout{display:none}
+  #navFilms{display:none}
   .topbar{padding:14px var(--gut)}
   .logo img{height:19px}
   .nav.talk{padding:.6em .95em}
