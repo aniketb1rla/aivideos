@@ -58,9 +58,7 @@ body.dragging #gl{cursor:grabbing}
 .nav.talk:active{transform:scale(.97)}
 .logo{display:flex;align-items:center;gap:.55em;color:var(--txt);transition:transform 160ms var(--ease-out)}
 .logo:active{transform:scale(.97)}
-.logo svg{width:20px;height:auto;display:block}
-.logo span{font-size:17px;font-weight:700;letter-spacing:-.005em}
-.logo b{font-weight:700;color:var(--mute)}
+.logo img{height:26px;width:auto;display:block}
 @media (hover:hover) and (pointer:fine){ .nav:hover{color:#fff} }
 body.intro .topbar,body.intro .topbar *{transition:none!important}
 
@@ -199,7 +197,7 @@ body.intro .topbar,body.intro .topbar *{transition:none!important}
   :root{--gut:20px}
   #navFilms,#navAbout{display:none}
   .topbar{padding:14px var(--gut)}
-  .logo span{font-size:15px}
+  .logo img{height:19px}
   .nav.talk{padding:.6em .95em}
 
   .hud{bottom:64px;grid-template-columns:1fr auto;grid-template-areas:"title play" "meta meta";gap:18px 12px;align-items:end}
