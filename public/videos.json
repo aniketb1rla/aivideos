@@ -55,39 +55,6 @@
   "poster": "media/clever-cards-05.webp"
  },
  {
-  "id": "clever-cards-06",
-  "brand": "Clever Cards",
-  "brandId": "clever-cards",
-  "title": "Micro Trial",
-  "dur": 15.0,
-  "w": 720,
-  "h": 1280,
-  "src": "media/clever-cards-06.mp4",
-  "poster": "media/clever-cards-06.webp"
- },
- {
-  "id": "clever-cards-07",
-  "brand": "Clever Cards",
-  "brandId": "clever-cards",
-  "title": "Christmas",
-  "dur": 16.0,
-  "w": 720,
-  "h": 1280,
-  "src": "media/clever-cards-07.mp4",
-  "poster": "media/clever-cards-07.webp"
- },
- {
-  "id": "clever-cards-08",
-  "brand": "Clever Cards",
-  "brandId": "clever-cards",
-  "title": "Trust",
-  "dur": 13.9,
-  "w": 720,
-  "h": 1280,
-  "src": "media/clever-cards-08.mp4",
-  "poster": "media/clever-cards-08.webp"
- },
- {
   "id": "supermoney-01",
   "brand": "Supermoney",
   "brandId": "supermoney",
@@ -278,12 +245,67 @@
   "id": "tanishq-01",
   "brand": "Tanishq",
   "brandId": "tanishq",
-  "title": "Tanishq Film",
+  "title": "Glass Dome Reveal",
   "dur": 10.0,
   "w": 720,
   "h": 1280,
   "src": "media/tanishq-01.mp4",
   "poster": "media/tanishq-01.webp"
+ },
+ {
+  "id": "tanishq-02",
+  "brand": "Tanishq",
+  "brandId": "tanishq",
+  "title": "Earring Try-On · Home",
+  "dur": 8.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/tanishq-02.mp4",
+  "poster": "media/tanishq-02.webp"
+ },
+ {
+  "id": "tanishq-03",
+  "brand": "Tanishq",
+  "brandId": "tanishq",
+  "title": "Earring Try-On · Desk",
+  "dur": 8.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/tanishq-03.mp4",
+  "poster": "media/tanishq-03.webp"
+ },
+ {
+  "id": "tanishq-04",
+  "brand": "Tanishq",
+  "brandId": "tanishq",
+  "title": "Gold Leaf Earrings",
+  "dur": 8.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/tanishq-04.mp4",
+  "poster": "media/tanishq-04.webp"
+ },
+ {
+  "id": "tanishq-05",
+  "brand": "Tanishq",
+  "brandId": "tanishq",
+  "title": "Jhumka Reveal",
+  "dur": 8.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/tanishq-05.mp4",
+  "poster": "media/tanishq-05.webp"
+ },
+ {
+  "id": "tanishq-06",
+  "brand": "Tanishq",
+  "brandId": "tanishq",
+  "title": "Gift Box Moment",
+  "dur": 8.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/tanishq-06.mp4",
+  "poster": "media/tanishq-06.webp"
  },
  {
   "id": "icici-01",
@@ -383,83 +405,6 @@
   "h": 1280,
   "src": "media/dieture-03.mp4",
   "poster": "media/dieture-03.webp"
- },
- {
-  "id": "dieture-04",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Basma · Google Ad",
-  "dur": 29.5,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-04.mp4",
-  "poster": "media/dieture-04.webp"
- },
- {
-  "id": "dieture-05",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Ghazal · Google Ad",
-  "dur": 28.6,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-05.mp4",
-  "poster": "media/dieture-05.webp"
- },
- {
-  "id": "dieture-06",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Kaveri · Google Ad",
-  "dur": 19.0,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-06.mp4",
-  "poster": "media/dieture-06.webp"
- },
- {
-  "id": "dieture-07",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Rashi · Google Ad",
-  "dur": 16.4,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-07.mp4",
-  "poster": "media/dieture-07.webp"
- },
- {
-  "id": "dieture-08",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Reece · Google Ad",
-  "dur": 21.7,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-08.mp4",
-  "poster": "media/dieture-08.webp"
- },
- {
-  "id": "dieture-09",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Selman · Google Ad",
-  "dur": 16.3,
-  "w": 720,
-  "h": 1280,
-  "src": "media/dieture-09.mp4",
-  "poster": "media/dieture-09.webp"
- },
- {
-  "id": "dieture-10",
-  "brand": "Dieture",
-  "brandId": "dieture",
-  "title": "Masoud · Google Ad",
-  "dur": 16.3,
-  "w": 1280,
-  "h": 720,
-  "src": "media/dieture-10.mp4",
-  "poster": "media/dieture-10.webp"
  },
  {
   "id": "dieture-11",
