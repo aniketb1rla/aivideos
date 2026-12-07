@@ -40,35 +40,35 @@
   </nav>
 </header>
 
-<div class="ui" id="titleWrap">
-  <p id="brandLine" class="eyebrow">&nbsp;</p>
-  <h1 id="title">&nbsp;</h1>
-</div>
-
-<div class="ui" id="meta">
-  <p id="filmName">&nbsp;</p>
-  <div id="rule"><i id="tick"></i></div>
-  <p id="counter"><span id="cIdx">01</span> / <span id="cTot">42</span><span id="cDur"></span></p>
-  <p id="cMade"></p>
-</div>
-
-<button class="ui" id="play" aria-label="Play the film in the centre">
-  <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
-    <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-    <text><textPath href="#circ" startOffset="0" textLength="486" lengthAdjust="spacing">PLAY FILM · PLAY FILM · PLAY FILM ·</textPath></text>
-  </svg>
-  <span class="core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-</button>
-
-<footer class="ui">
-  <button class="foot lnk" id="sfx" style="left:1.1%" aria-pressed="false">
-    <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 5h3l4-4v12l-4-4H1z" fill="currentColor"/><path class="w" d="M11 4.5c1.2 1.4 1.2 3.6 0 5M13.5 2.5c2.4 2.6 2.4 6.4 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-    <span>SFX</span>
+<section class="ui hud" aria-label="Now showing">
+  <div id="titleWrap">
+    <p id="brandLine" class="eyebrow">AI film for</p>
+    <h1 id="title">&nbsp;</h1>
+  </div>
+  <button id="play" aria-label="Play the film in the centre">
+    <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+      <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+      <text><textPath href="#circ" startOffset="0" textLength="477" lengthAdjust="spacing">PLAY FILM • PLAY FILM • PLAY FILM • </textPath></text>
+    </svg>
+    <span class="core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.2 18.6 12 9 17.8Z"/></svg></span>
   </button>
-  <p class="foot hide-m" style="left:29.1%">AI Film Showreel</p>
-  <p class="foot center">Minimum investment · Maximum ROI</p>
-  <p class="foot hide-m" style="left:68.8%">©2026</p>
+  <div id="meta">
+    <p id="filmName">&nbsp;</p>
+    <div id="rule"><i id="tick"></i></div>
+    <div class="meta-row">
+      <p id="counter"><span id="cIdx">01</span> / <span id="cTot">42</span><span id="cDur"></span></p>
+      <p id="cMade"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="ui bottombar">
+  <button class="lnk sfx" id="sfx" aria-pressed="false">
+    <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 5h3l4-4v12l-4-4H1z" fill="currentColor"/><path class="w" d="M11 4.5c1.2 1.4 1.2 3.6 0 5M13.5 2.5c2.4 2.6 2.4 6.4 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    <span>Sound</span>
+  </button>
   <ul id="brands" aria-label="Jump to a brand"></ul>
+  <p class="copy">© 2026 growthZ.ai</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>

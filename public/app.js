@@ -278,9 +278,9 @@ function intro() {
       if (i >= 0) { goTo(i); pos = target; setTimeout(() => openFilm(i), 600); }
     }, '-=.35')
     .from('.topbar .nav, .topbar .logo', { y: -12, opacity: 0, stagger: .05, duration: .7, clearProps: 'opacity,transform,translate,rotate,scale', onComplete: () => document.body.classList.remove('intro') }, '<')
-    .from('.foot, #brands li', { y: 18, opacity: 0, stagger: .03, duration: 1 }, '<.1')
-    .from('#titleWrap > *', { yPercent: 60, opacity: 0, stagger: .08, duration: 1.1 }, '<.1')
-    .from('#meta', { opacity: 0, x: 20, duration: 1 }, '<.1')
+    .from('.bottombar .sfx, .bottombar .copy, #brands li', { y: 12, opacity: 0, stagger: .03, duration: .7 }, '<.1')
+    .from('#titleWrap > *', { yPercent: 40, opacity: 0, stagger: .06, duration: .8 }, '<.1')
+    .from('#meta', { opacity: 0, y: 12, duration: .7 }, '<.1')
     .from('#play', { scale: .6, opacity: 0, rotation: -60, duration: .9, ease: 'back.out(1.4)' }, '<.1');
 }
 function shown100() { gsap.to('#ldNum', { textContent: 100, duration: .3, snap: { textContent: 1 } }); }
@@ -295,7 +295,12 @@ function onCentre() {
   cMade.textContent = f.made ? 'Made ' + fmtDate(f.made) : '';
   gsap.fromTo(filmName, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, ease: 'expo.out', overwrite: true });
   filmName.textContent = f.title;
-  document.querySelectorAll('#brands button').forEach(b => b.classList.toggle('on', b.dataset.brand === f.brandId));
+  const ul = $('#brands');
+  ul.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.brand === f.brandId;
+    b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: b.offsetLeft - ul.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  });
   if (introDone) blip(1400);
 }
 function settleTitle() {
@@ -476,10 +481,17 @@ function fillFilm(i) {
   same.forEach(([g, j]) => {
     const b = document.createElement('button');
     b.setAttribute('aria-label', `Play ${g.title}`);
-    if (j === i) b.classList.add('on');
+    if (j === i) { b.classList.add('on'); b.setAttribute('aria-current', 'true'); }
     const im = document.createElement('img'); im.src = g.poster; im.alt = ''; im.loading = 'lazy';
     b.appendChild(im); b.addEventListener('click', () => swapFilm(j));
     more.appendChild(b);
+  });
+  requestAnimationFrame(() => {
+    const over = more.scrollWidth > more.clientWidth + 2;
+    more.classList.toggle('scrolls', over);
+    more.scrollLeft = 0;
+    const on = more.querySelector('.on');
+    if (over && on && on.offsetLeft + on.offsetWidth > more.clientWidth - 24) more.scrollLeft = on.offsetLeft - more.clientWidth / 2 + on.offsetWidth / 2;
   });
   history.replaceState(null, '', '#' + f.id);
   const p = vVideo.play(); if (p) p.catch(() => {});
@@ -496,7 +508,7 @@ function openFilm(i) {
   gsap.fromTo('.v-l', { y: reduce ? 0 : 16, opacity: 0 }, { y: 0, opacity: 1, stagger: .045, duration: .5, ease: 'expo.out', delay: reduce ? 0 : .15 });
   gsap.fromTo(vFrame, { scale: reduce ? 1 : .97, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'expo.out', delay: .1 });
   revealBlocks();
-  $('#vClose').focus({ preventScroll: true });
+  $('#vClose').focus({ preventScroll: true, focusVisible: false });
 }
 function swapFilm(j) {
   j = (j + N) % N;
@@ -552,7 +564,7 @@ function openIndex() {
   mode = 'index'; stopLive(); ix.hidden = false; ix.scrollTop = 0;
   gsap.fromTo(ix, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: reduce ? .01 : .5, ease: 'expo.out' });
   gsap.fromTo('.ix-head > *, .ix-brand h3, .ix-card', { y: reduce ? 0 : 14, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'expo.out', stagger: { each: .02, from: 'start' }, delay: reduce ? 0 : .12 });
-  $('#ixClose').focus({ preventScroll: true });
+  $('#ixClose').focus({ preventScroll: true, focusVisible: false });
 }
 function closeIndex() {
   gsap.to(ix, { clipPath: 'inset(100% 0% 0% 0%)', duration: reduce ? .01 : .3, ease: 'power3.out', onComplete: () => { ix.hidden = true; mode = 'reel'; } });
