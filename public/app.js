@@ -19,7 +19,7 @@ const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(DPR);
 renderer.setSize(W, H, false);
-renderer.setClearColor(0x0E1828, 1);
+renderer.setClearColor(0x070B14, 1);
 const rt = new THREE.WebGLRenderTarget(W * DPR, H * DPR, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
 const scene = new THREE.Scene(), post = new THREE.Scene(), cam = new THREE.Camera();
 
@@ -31,19 +31,72 @@ const shared = {
   uTime: { value: 0 },
 };
 
-// background
+// background: sculpted liquid-silk caustic fold in growthZ.ai brand colors
 const bgMat = new THREE.ShaderMaterial({
-  uniforms: { uRes: shared.uRes, uTime: shared.uTime, uBase: { value: new THREE.Vector3(.055, .094, .157) } },
+  uniforms: {
+    uRes: shared.uRes,
+    uTime: shared.uTime,
+    uMotion: { value: reduce ? 0 : 1 },
+  },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
   fragmentShader: `
-    uniform vec2 uRes; uniform float uTime; uniform vec3 uBase; varying vec2 vUv;
+    uniform vec2 uRes; uniform float uTime, uMotion; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+
+    vec3 gzPalette(float t){
+      vec3 cBlue    = vec3(.004,.373,.973); // #015FF8
+      vec3 cViolet  = vec3(.478,.235,.984); // #7A3CFB
+      vec3 cMagenta = vec3(.851,.039,1.000); // #D90AFF
+      vec3 cCoral   = vec3(1.000,.353,.408); // #FF5A68
+      vec3 c = mix(cBlue, cViolet, smoothstep(.05, .42, t));
+      c = mix(c, cMagenta, smoothstep(.38, .72, t));
+      c = mix(c, cCoral,   smoothstep(.68, .98, t));
+      return c;
+    }
+
     void main(){
-      vec2 p=vUv-.5; p.x*=uRes.x/uRes.y;
-      float r=length(p);
-      vec3 c=uBase*(1.+.25*(1.-clamp(r,0.,1.)));
-      c+=(h(vUv*uRes+fract(uTime))-.5)*.012;
-      gl_FragColor=vec4(c,1.);
+      float asp = uRes.x / uRes.y;
+      vec2 p = (vUv - .5) * vec2(asp, 1.);
+      float t = uTime * .28 * uMotion;
+
+      // sweeping, undulating S-curve silk fold
+      float wave = .15 * sin(p.x * 1.35 - t * .95 + .35)
+                 + .055 * cos(p.x * 2.2 + t * .65)
+                 + .20 * p.x - .05;
+      float d = p.y - wave;
+
+      // asymmetric caustic: sharp shadow drop above the ridge, silky bloom below
+      float sharp = mix(11., 4.5, smoothstep(-.35 * asp, .45 * asp, p.x));
+      float shadowSide = exp(-max(d, 0.) * sharp);
+      float bloomSide  = exp(-max(-d, 0.) * 2.25);
+      float fold = shadowSide * bloomSide;
+
+      // luminous caustic core right along the ridge (peaks center-left, fades right)
+      float xFade = smoothstep(.62 * asp, -.28 * asp, p.x);
+      float ridge = exp(-abs(d) * mix(22., 7., smoothstep(-.3 * asp, .4 * asp, p.x))) * (.35 + .65 * xFade);
+
+      // soft secondary upper-left silk wash
+      vec2 uw = (p - vec2(-.40 * asp, .36)) / vec2(.52 * asp, .40);
+      float upperWash = exp(-dot(uw, uw) * 1.9) * .36;
+
+      // growthZ.ai color sweep along the fold
+      float colorT = clamp(vUv.x * .85 + .15 * sin(t * .4 + p.y * 1.5), 0., 1.);
+      vec3 foldCol = gzPalette(colorT);
+      vec3 upperCol = mix(vec3(.004, .373, .973), vec3(.478, .235, .984), smoothstep(-.4, .3, p.x));
+
+      // deep velvety obsidian-navy base
+      vec3 c = vec3(.012, .016, .036);
+      c += foldCol * fold * (.42 + .46 * xFade);
+      c += mix(foldCol, vec3(.90, .86, 1.), .48) * ridge * .52;
+      c += upperCol * upperWash;
+
+      // keep corners & bottom-left HUD area clean and high-contrast
+      float edgeVig = mix(1.04, .68, smoothstep(.28, .92, length(vUv - .5)));
+      c *= edgeVig;
+
+      // triangular dither to eliminate gradient banding
+      float n = (h(vUv * uRes + fract(uTime)) + h(vUv * uRes + fract(uTime) + 17.3) - 1.) * .005;
+      gl_FragColor = vec4(max(c + n, 0.), 1.);
     }`,
   depthTest: false, depthWrite: false,
 });
