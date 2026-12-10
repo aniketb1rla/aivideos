@@ -478,5 +478,77 @@
   "src": "media/dieture-15.mp4",
   "poster": "media/dieture-15.webp",
   "made": "2026-02-04"
+ },
+ {
+  "id": "arriv-01",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Sweat Set Reveal",
+  "dur": 10.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-01.mp4",
+  "poster": "media/arriv-01.webp",
+  "made": "2026-12-10"
+ },
+ {
+  "id": "arriv-02",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Anti-Perspirant",
+  "dur": 18.9,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-02.mp4",
+  "poster": "media/arriv-02.webp",
+  "made": "2026-12-10"
+ },
+ {
+  "id": "arriv-03",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Body Cream",
+  "dur": 9.9,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-03.mp4",
+  "poster": "media/arriv-03.webp",
+  "made": "2026-12-10"
+ },
+ {
+  "id": "arriv-04",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Cool Sole",
+  "dur": 10.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-04.mp4",
+  "poster": "media/arriv-04.webp",
+  "made": "2026-12-10"
+ },
+ {
+  "id": "arriv-05",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Hair Mist #1",
+  "dur": 10.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-05.mp4",
+  "poster": "media/arriv-05.webp",
+  "made": "2026-12-10"
+ },
+ {
+  "id": "arriv-06",
+  "brand": "Arriv",
+  "brandId": "arriv",
+  "title": "Hair Mist #2",
+  "dur": 10.0,
+  "w": 720,
+  "h": 1280,
+  "src": "media/arriv-06.mp4",
+  "poster": "media/arriv-06.webp",
+  "made": "2026-12-10"
  }
 ]
