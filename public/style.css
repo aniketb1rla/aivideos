@@ -153,7 +153,9 @@ body.intro .topbar,body.intro .topbar *{transition:none!important}
 .v-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.45em 2.8em;font-size:max(14px,.95vw)}
 .v-meta dt{grid-row:1;font-size:var(--small);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mute)}
 .v-meta dd{grid-row:2;font-weight:600}
-.v-nav{display:flex;gap:.7em;margin:2.4em 0 2.8em}
+.v-note{display:inline-block;max-width:100%;margin-top:1.4em;padding:.65em 1.05em;border-radius:10px;border:1px solid rgba(245,245,247,.22);
+  background:rgba(245,245,247,.045);font-size:max(13px,.85vw);font-weight:500;line-height:1.4;letter-spacing:.01em;color:rgba(245,245,247,.88)}
+.v-nav{display:flex;gap:.7em;margin:1.8em 0 2.5em}
 .more-h{margin-bottom:.9em}
 /* one scrollable row; the selected film gets a ring with a gap, not a clipped outline */
 .v-more{display:flex;gap:10px;overflow-x:auto;padding:5px;margin:-5px;scroll-snap-type:x proximity;scrollbar-width:none}
@@ -228,7 +230,8 @@ body.intro .topbar,body.intro .topbar *{transition:none!important}
   .v-brand{margin-top:1em}
   #vTitle{font-size:clamp(30px,9vw,44px)}
   .v-meta{gap:.4em 1.8em}
-  .v-nav{margin:1.6em 0 1.8em}
+  .v-note{margin-top:1.1em;font-size:13px}
+  .v-nav{margin:1.4em 0 1.8em}
   .v-nav .pill{flex:1}
   .v-more button{width:64px}
   .lnk.close{top:14px}

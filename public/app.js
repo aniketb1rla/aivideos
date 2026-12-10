@@ -515,6 +515,7 @@ function revealBlocks() {
   gsap.set(b, { opacity: 1 });
   gsap.to(b, { opacity: 0, duration: .06, delay: () => reduce ? 0 : .3 + Math.random() * .7 });
 }
+const CLIENT_BRANDS = new Set(['clever-cards', 'arriv', 'dieture']);
 function fillFilm(i) {
   const f = films[i]; cur = i;
   vFrame.classList.toggle('vert', f.h >= f.w);
@@ -529,6 +530,9 @@ function fillFilm(i) {
     if (!v) return; const dt = document.createElement('dt'), dd = document.createElement('dd');
     dt.textContent = k; dd.textContent = v; $('#vMeta').append(dt, dd);
   });
+  $('#vNote').textContent = CLIENT_BRANDS.has(f.brandId)
+    ? 'AI videos produced for branding and performance ads'
+    : 'Created as a sample video for their brand presentation';
   const more = $('#vMore'); more.innerHTML = '';
   const same = films.map((g, j) => [g, j]).filter(([g]) => g.brandId === f.brandId);
   $('#vMoreH').style.display = same.length > 1 ? '' : 'none';
